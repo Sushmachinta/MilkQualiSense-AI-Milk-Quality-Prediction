@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5 mt-5">
+    <div class="row align-items-center mb-5">
+        <div class="col-lg-6">
+            <h1 class="display-4 fw-bold text-primary mb-3">Revolutionizing Milk Quality Analysis</h1>
+            <p class="lead text-secondary">
+                MilkQualiSense "Beast Mode" is not just a tool; it's a comprehensive AI-powered platform designed to
+                ensure the purity and safety of dairy products.
+            </p>
+            <p>
+                Leveraging state-of-the-art machine learning algorithms, we go beyond simple grading. Our system detects
+                specific adulterants, explains its reasoning, and provides verifiable certification for every batch.
+            </p>
+        </div>
+        <div class="col-lg-6">
+            <img src="{{ url_for('static', filename='images/bg/bg1.jpg') }}" alt="Milk Quality" class="img-fluid rounded shadow">
+        </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow hover-card text-center p-4">
+                <div class="mb-3">
+                    <i class="fas fa-robot text-success" style="font-size: 3rem;"></i>
+                </div>
+                <h3>AI Precision</h3>
+                <p class="text-muted">
+                    Analyzes 7 key physicochemical parameters (pH, Fat, Turbidity, etc.) to predict quality with high
+                    accuracy.
+                </p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow hover-card text-center p-4">
+                <div class="mb-3">
+                    <i class="fas fa-flask text-danger" style="font-size: 3rem;"></i>
+                </div>
+                <h3>Adulterant Detection</h3>
+                <p class="text-muted">
+                    Identifies harmful contaminants like Water, Urea, Detergent, and Starch that compromise milk safety.
+                </p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow hover-card text-center p-4">
+                <div class="mb-3">
+                    <i class="fas fa-brain text-info" style="font-size: 3rem;"></i>
+                </div>
+                <h3>Explainable AI</h3>
+                <p class="text-muted">
+                    "Why did it say that?" Our XAI engine visualizes the exact factors driving every prediction,
+                    building trust.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-light p-5 rounded-3 mb-5">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h3>Verifiable Certificates</h3>
+                <p class="mb-0">
+                    Every analysis generates a secure, downloadable PDF report with a unique **Smart QR Code**.
+                    Scan it to instantly verify the authenticity of the report on our secure portal.
+                </p>
+            </div>
+            <div class="col-md-4 text-center">
+                <i class="fas fa-qrcode" style="font-size: 4rem; color: #333;"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center py-4">
+        <h3 class="fw-bold mb-4">Our Vision</h3>
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <blockquote class="blockquote">
+                    <p class="mb-0">"To empower consumers and producers with transparent, accessible, and advanced
+                        technology for a safer, healthier dairy ecosystem."</p>
+                </blockquote>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .floating-card {
+        animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0% {
+            transform: translateY(0px);
+        }
+
+        50% {
+            transform: translateY(-10px);
+        }
+
+        100% {
+            transform: translateY(0px);
+        }
+    }
+
+    .hover-card {
+        transition: transform 0.3s ease;
+    }
+
+    .hover-card:hover {
+        transform: translateY(-5px);
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,268 @@
+* {
+    font-family: "Alata", serif;
+}
+
+.fs-custom {
+    font-size: 18px;
+}
+
+.fs-custom-2 {
+    font-size: 16px;
+}
+
+.fs-small {
+    font-size: 13px;
+}
+
+.bg-primary {
+    background-color: #f0f0f0 !important;
+}
+
+.bg-primary-dark {
+    background-color: #e8e9eb !important;
+}
+
+.bg-primary-subtle {
+    background-color: #f0f2f5 !important;
+}
+
+.bg-gradient {
+    background: linear-gradient(to right bottom, #3498DB, #2ECC71) !important;
+}
+
+.bg-gradient-2 {
+    background: linear-gradient(to right, #3498DB, #E0C3FC) !important;
+}
+
+.bg-img {
+    background: url('../images/bg/login.jpg');
+    background-size: cover;
+}
+
+.blur-filter {
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(3px);
+    background-color: #ffffff28;
+}
+
+.container-jflex {
+    display: flex;
+    justify-content: center;
+}
+
+.container-aflex {
+    display: flex;
+    align-items: center;
+}
+
+.container-flex {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hover-card {
+    position: relative;
+    transition: top 0.5s !important;
+    top: 0;
+}
+
+.hover-card:hover {
+    top: -15px;
+    box-shadow: rgba(0, 0, 0, 0.12) 0px 1px 3px, rgba(0, 0, 0, 0.24) 0px 1px 2px;
+}
+
+.card-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: rgba(0, 0, 0, 0.5);
+    border-radius: 8px;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.colourBox {
+    width: 150px;
+    height: 150px;
+    border: 1px solid #000;
+}
+
+
+.my-container {
+    position: relative;
+    width: 800px;
+    height: 500px;
+    margin: 20px;
+    min-width: 360px;
+}
+
+.bluebg {
+    top: 40px;
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 420px;
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 5px 45px rgba(0, 0, 0, 0.15);
+}
+
+.bluebg .box {
+    position: relative;
+    width: 50%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.bluebg .box h2 {
+    color: #000;
+    font-size: 1.2em;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.bluebg .box button {
+    cursor: pointer;
+    padding: 10px 20px;
+    background: #f43648;
+    color: #fff;
+    border: none;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.formBx {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50%;
+    height: 100%;
+    background: #fff;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 45px rgba(0, 0, 0, 0.25);
+    transition: 0.5s ease-in-out;
+    overflow: hidden;
+}
+
+.formBx.active {
+    left: 50%;
+}
+
+.formBx .form {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    padding: 50px;
+    transition: 0.5s;
+}
+
+.formBx .signinForm {
+    transition-delay: 0.25s;
+}
+
+.formBx.active .signinForm {
+    left: -100%;
+    transition-delay: 0s;
+}
+
+.formBx .signupForm {
+    left: 100%;
+    transition-delay: 0s;
+}
+
+.formBx.active .signupForm {
+    left: 0;
+    transition-delay: 0.25s;
+}
+
+.formBx .form form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.formBx .form form h3 {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+    color: #333;
+    font-weight: 500;
+}
+
+.formBx .form input {
+    width: 100%;
+    margin-bottom: 20px;
+    padding: 10px;
+    outline: none;
+    font-size: 16px;
+    border: 1px solid #333;
+}
+
+.formBx .form input[type="submit"] {
+    background: #03a9f4;
+    border: none;
+    color: #fff;
+    max-width: 100px;
+    cursor: pointer;
+}
+
+.formBx .form form .forgot {
+    color: #333;
+}
+
+@media (max-width: 991px) {
+    .my-container {
+        max-width: 400px;
+        height: 650px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .my-container .bluebg {
+        top: 0;
+        height: 100%;
+    }
+
+    .formBx {
+        width: 100%;
+        height: 500px;
+        top: 0;
+        box-shadow: none;
+    }
+
+    .bluebg .box {
+        width: 100%;
+        position: absolute;
+        height: 150px;
+        bottom: 0;
+    }
+
+    .box.signin {
+        top: 0;
+    }
+
+    .formBx.active {
+        left: 0;
+        top: 150px;
+    }
+}
+
+body {
+    font-family: "Ubuntu", serif;
+    font-style: normal;
+}
+
+.img-thumbnail {
+    width: 200px !important;
+    height: 200px !important;
+    object-fit: cover;
+}

@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5 mt-5">
+    <div class="row">
+        <!-- Result Summary -->
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow border-0 h-100">
+                <div class="card-header bg-success text-white">
+                    <h3 class="mb-0">Analysis Result</h3>
+                </div>
+                <div class="card-body text-center">
+                    <h5 class="text-muted mb-3">Quality Grade</h5>
+                    {% if quality == 'High' %}
+                    <h1 class="display-1 text-success fw-bold">High</h1>
+                    <p class="text-success"><i class="fas fa-check-circle me-2"></i>Safe for consumption</p>
+                    {% elif quality == 'Medium' %}
+                    <h1 class="display-1 text-warning fw-bold">Medium</h1>
+                    <p class="text-warning"><i class="fas fa-exclamation-circle me-2"></i>Acceptable with caution</p>
+                    {% else %}
+                    <h1 class="display-1 text-danger fw-bold">Low</h1>
+                    <p class="text-danger"><i class="fas fa-times-circle me-2"></i>Not safe for consumption</p>
+                    {% endif %}
+
+                    <hr>
+
+                    <h5 class="text-muted mb-3">Adulteration Check</h5>
+                    {% if adulteration == 'Pure' %}
+                    <div class="alert alert-success d-inline-block px-4">
+                        <i class="fas fa-shield-alt me-2"></i>Puirty Verified: <strong>Pure Milk</strong>
+                    </div>
+                    {% else %}
+                    <div class="alert alert-danger d-inline-block px-4">
+                        <i class="fas fa-skull-crossbones me-2"></i>Adulterant Detected: <strong>{{ adulteration
+                            }}</strong>
+                    </div>
+                    {% endif %}
+
+                    <div class="mt-4">
+                        <form action="/download_report/{{ batch_id }}" method="POST">
+                            <!-- Hidden inputs to pass data back -->
+                            {% for key, value in data.items() %}
+                            <input type="hidden" name="{{ key }}" value="{{ value }}">
+                            {% endfor %}
+                            <input type="hidden" name="result_grade" value="{{ quality }}">
+                            <input type="hidden" name="adulteration_result" value="{{ adulteration }}">
+
+                            <button type="submit" class="btn btn-dark btn-lg">
+                                <i class="fas fa-file-pdf me-2"></i>Download Certified Report
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- XAI Explanation -->
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow border-0 h-100">
+                <div class="card-header bg-info text-white">
+                    <h3 class="mb-0">Why this result? (XAI)</h3>
+                </div>
+                <div class="card-body text-center">
+                    <p class="text-muted">Our AI explaining the key factors behind this prediction.</p>
+                    {% if xai_plot %}
+                    <img src="{{ xai_plot }}" class="img-fluid rounded border" alt="SHAP Explanation Plot">
+                    {% else %}
+                    <div class="alert alert-secondary">Explanation visualization not available.</div>
+                    {% endif %}
+
+                    <div class="mt-3 text-start">
+                        <h6>Key Insights:</h6>
+                        <ul>
+                            <li><strong>pH Level:</strong> {{ data.pH }} (Optimal: 6.6-6.8)</li>
+                            <li><strong>Turbidity:</strong> {{ 'High' if data.Turbidity == '1' else 'Low' }}</li>
+                            <li><strong>Fat Content:</strong> {{ 'High' if data.Fat == '1' else 'Low' }}</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Model Accuracies -->
+    <div class="row">
+        <div class="col-lg-12 mb-4">
+            <div class="card shadow border-0">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">Model Accuracies</h3>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted">Accuracies of different models used for training.</p>
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Model</th>
+                                <th>Accuracy</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for model, acc in model_accuracies.items() %}
+                            <tr>
+                                <td>{{ model }}</td>
+                                <td>{{ "%.4f"|format(acc) }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

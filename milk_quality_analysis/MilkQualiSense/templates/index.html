@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 text-center text-lg-start">
+                <h1>Ensuring Milk Quality with AI</h1>
+                <p class="lead mb-4">Detect Adulteration, Predict Quality, and Generate Certified Reports instantly.</p>
+                {% if session.get('logged') %}
+                <a href="/predict" class="btn btn-primary-custom">Go to Dashboard</a>
+                {% else %}
+                <a href="/login" class="btn btn-primary-custom">Get Started</a>
+                {% endif %}
+            </div>
+            <div class="col-lg-6 text-center mt-4 mt-lg-0">
+                <img src="{{ url_for('static', filename='images/bg/bg3.jpg') }}" alt="Milk Quality Analysis" class="img-fluid rounded shadow" style="max-width: 100%; height: auto; max-height: 400px; object-fit: cover;">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card feature-card p-4 text-center">
+                    <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
+                    <h3>Quality Prediction</h3>
+                    <p>Instantly classify milk as High, Medium, or Low quality based on 7 distinct parameters.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card feature-card p-4 text-center">
+                    <i class="fas fa-flask fa-3x text-warning mb-3"></i>
+                    <h3>Adulteration Check</h3>
+                    <p>Detect common adulterants like Water, Urea, and Detergents using our advanced ML models.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card feature-card p-4 text-center">
+                    <i class="fas fa-chart-line fa-3x text-info mb-3"></i>
+                    <h3>Explainable AI</h3>
+                    <p>Understand WHY a sample is rejected with visual SHAP explanations and downloadable reports.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
